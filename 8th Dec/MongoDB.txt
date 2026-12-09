@@ -1,0 +1,117 @@
+use database employeesDB
+
+db.createCollection("employees")
+
+db.employees.insertOne ({
+employeeId: 101,
+name: "Rahul",
+department: "IT",
+salary: 65000,
+city: "Hyderabad",
+skills: ["C#", "SQL"]
+})
+
+
+
+db.employees.insertMany([
+    {
+        employeeId: 102,
+        name: "Priya",
+        department: "HR",
+        salary: 45000,
+        city: "Mumbai",
+        skills: ["Recruitment", "Excel"]
+    },
+    {
+        employeeId: 103,
+        name: "Arjun",
+        department: "IT",
+        salary: 85000,
+        city: "Hyderabad",
+        skills: ["Java", "MongoDB"]
+    },
+    {
+        employeeId: 104,
+        name: "Sneha",
+        department: "Finance",
+        salary: 55000,
+        city: "Delhi",
+        skills: ["Accounting", "Excel"]
+    },
+    {
+        employeeId: 105,
+        name: "David",
+        department: "Sales",
+        salary: 40000,
+        city: "Bangalore",
+        skills: ["Marketing", "CRM"]
+    },
+    {
+        employeeId: 106,
+        name: "Neha",
+        department: "IT",
+        salary: 75000,
+        city: "Bangalore",
+        skills: ["Python", "SQL"]
+    },
+    {
+        employeeId: 107,
+        name: "Amit",
+        department: "Finance",
+        salary: 60000,
+        city: "Mumbai",
+        skills: ["Accounting", "SQL"]
+    },
+    {
+        employeeId: 108,
+        name: "Sara",
+        department: "HR",
+        salary: 48000,
+        city: "Hyderabad",
+        skills: ["Recruitment", "Communication"]
+    }
+])
+
+
+db.employees.findOne({employeeID:103})
+
+db.employees.find({department:"IT"})
+
+db.employees.find({
+  salary:{$gt:60000}
+})
+
+db.employees.find({
+  salary:{$gte:45000,$lte:75000}
+})
+
+db.employees.find({
+  department:"IT",
+  city:"Hyderabad"
+})
+
+db.employees.find({},
+    {_id:0,name:1,salary:1}
+)
+
+db.employees.find().sort({salary:-1})
+
+db.employees.find().sort({salary:-1}).limit(3)
+
+db.employees.countDocuments()
+
+db.employees.countDocuments({department:"IT"})
+
+db.employees.updateMany(
+    {department:"IT"},
+    {$mul:{salary:1.10}}
+)
+
+db.employees.deleteOne(
+  {employeeId:103}
+)
+
+db.employees.deleteMany(
+  {department:"HR"}
+)
+

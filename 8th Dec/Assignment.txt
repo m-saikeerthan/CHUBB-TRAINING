@@ -1,0 +1,90 @@
+use ShoppingDB
+db.createCollection("products")
+
+// Insert documents
+
+1.
+db.products.insertOne({
+  productId: 111,
+  name: "Tablet",
+  category: "Electronics",
+  price: 18000,
+  stock: 22,
+  brand: "Apple",
+  features: ["Touchscreen", "WiFi", "Bluetooth"]
+})
+
+2.
+db.products.find()
+
+3.
+db.products.find({ productId: 105 })
+
+4.
+db.products.find({ category: "Electronics" })
+
+5.
+db.products.find({ price: { $gt: 10000 } })
+
+6.
+db.products.find({ price: { $gte: 3000, $lte: 15000 } })
+
+7.
+db.products.find({ category: "Electronics", stock: { $gt: 20 } })
+
+8.
+db.products.find({ category: { $in: ["Sports", "Furniture"] } })
+
+9.
+db.products.find({ features: "Bluetooth" })
+
+10.
+db.products.find({}, { _id: 0, name: 1, brand: 1, price: 1 })
+
+11.
+db.products.find().sort({price:-1}).limit(3)
+
+12.
+db.products.countDocuments({category:"Electronics"})
+
+13.
+db.products.updateOne(
+  {name:"Laptop"},
+  {$set:{price:60000}}
+)
+
+14.
+db.products.updateOne(
+  {name:"Smartphone"},
+  {$inc:{stock:10}}
+)
+
+15.
+db.products.updateOne(
+  {category:"Furniture},
+  {$mul:{price:1.15}}
+)
+
+16.
+db.products.updateMany(
+  {category:"Electronics"},
+  {$set: {warranty:"2 Years"}}
+)
+
+17.
+db.products.updateOne(
+    {name:"Headphone"},
+    {$addToSet:{features:"Noise Cancellation"}}
+)
+
+18.
+db.products.updateOne(
+  {name:"Study Table"},
+  {$pull:{features:"Storage"}}
+)
+
+19.
+db.products.deleteOne({productID:110})
+
+20.
+db.products.deleteMany({category:"Sports"})
