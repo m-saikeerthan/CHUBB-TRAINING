@@ -1,0 +1,204 @@
+/* Base Page Setup */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f9;
+  color: #333333;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+.container {
+  max-width: 850px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Header Section */
+header {
+  background-color: #1e293b;
+  color: #ffffff;
+  padding: 25px;
+  border-radius: 6px;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+header .role {
+  font-size: 16px;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+header .contact-info {
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+header a {
+  color: #7dd3fc;
+  text-decoration: none;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+/* Section Headings */
+section {
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: 20px;
+  color: #1e293b;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+
+/* Summary Box */
+.summary-box {
+  background-color: #f8fafc;
+  padding: 15px;
+  border-left: 4px solid #475569;
+  border-radius: 4px;
+}
+
+/* Skill Cards with Distinct Colors */
+.skill-card {
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.skill-arch {
+  background-color: #e0f2fe;
+  border-left: 5px solid #0284c7;
+}
+
+.skill-lang {
+  background-color: #dcfce7;
+  border-left: 5px solid #16a34a;
+}
+
+.skill-cloud {
+  background-color: #fef3c7;
+  border-left: 5px solid #d97706;
+}
+
+.skill-db {
+  background-color: #f3e8ff;
+  border-left: 5px solid #9333ea;
+}
+
+.skill-sec {
+  background-color: #ffe4e6;
+  border-left: 5px solid #e11d48;
+}
+
+/* Education & Certificates Cards */
+.info-card {
+  background-color: #f1f5f9;
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Experience Cards with Distinct Colors */
+.exp-card {
+  padding: 16px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+}
+
+.exp-card h3 {
+  font-size: 17px;
+  margin-bottom: 4px;
+  color: #0f172a;
+}
+
+.exp-card .date {
+  font-size: 13px;
+  font-weight: bold;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.exp-card ul {
+  padding-left: 20px;
+}
+
+.exp-card li {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.exp-1 {
+  background-color: #eff6ff;
+  border-left: 5px solid #2563eb;
+}
+
+.exp-2 {
+  background-color: #f0fdf4;
+  border-left: 5px solid #15803d;
+}
+
+.exp-3 {
+  background-color: #fffbeb;
+  border-left: 5px solid #b45309;
+}
+
+/* Contact Form */
+.contact-form {
+  background-color: #eef2ff;
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid #c7d2fe;
+}
+
+.contact-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.contact-form button {
+  background-color: #1e293b;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 15px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background-color: #334155;
+}
