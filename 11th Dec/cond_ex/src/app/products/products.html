@@ -1,0 +1,122 @@
+<h2>Products</h2>
+
+<button (click)="toggleEmployees()">
+    {{ showproducts ? 'Hide Products' : 'Show Products' }}
+</button>
+
+<button (click)="clearProducts()">
+    Clear Products
+</button>
+
+<hr>
+
+@if (showproducts) {
+
+    <table border="5" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>S.No.</th>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>stock</th>
+                <th>Stock Status</th>
+                <th>Action </th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @for (prod of products; track prod.id) {
+
+                <tr>
+                    <td>{{ $index + 1 }}</td>
+                    <td>{{ prod.id }}</td>
+                    <td>{{ prod.name }}</td>
+                    <td>{{ prod.price }}</td>
+                    <td>{{ prod.stock }}</td>
+
+                    <td>
+                        @if (prod.stock >=5) {
+                            in Stock
+                        } @else if (prod.stock > 0) {
+                            Low Stock
+                        } @else {
+                            Out of stock
+                        }
+                    </td>
+
+                    <td>
+                        <button (click)="deleteproduct(prod.id)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+            } @empty {
+
+                <tr>
+                    <td colspan="7">No products available</td>
+                </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+} @else {
+
+    <p>Product list is hidden.</p>
+
+}
+
+<hr>
+
+<h2>Products Information</h2>
+
+<button (click)="changeProduct('Electronics')">Electronics</button>
+<button (click)="changeProduct('Furniture')">Furniture</button>
+<button (click)="changeProduct('Accessories')">Accessories</button>
+
+
+@switch (selectedProduct) {
+
+    @case ('Electronics') {
+        <p>Electronics Department</p>
+        <p>List of Electronics Products:</p>
+        <ul>
+            @for (prod of products; track prod.id) {
+                @if (prod.producttype === 'Electronics') {
+                    <li>{{ prod.name }}</li>
+                }
+            }
+        </ul>
+    }
+
+    @case ('Furniture') {
+        <p>Furniture Department</p>
+        <p>List of Furniture Products:</p>
+        <ul>
+            @for (prod of products; track prod.id) {
+                @if (prod.producttype === 'Furniture') {
+                    <li>{{ prod.name }}</li>
+                }
+            }
+        </ul>
+    }
+
+    @case ('Accessories') {
+        <p>Accessories Department</p>
+        <p>List of Accessories Products:</p>
+        <ul>
+            @for (prod of products; track prod.id) {
+                @if (prod.producttype === 'Accessories') {
+                    <li>{{ prod.name }}</li>
+                }
+            }
+        </ul>
+    }
+
+}

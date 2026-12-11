@@ -1,0 +1,24 @@
+<!--<h1>Employee Directory</h1>
+
+@for (emp of employees; track emp) {
+    <p>{{ emp }}</p>
+}-->
+
+<h1>Calculator</h1>
+<input type="number" #num1 value="0">
+<input type="number" #num2 value="0">
+
+<button (click)="calculatorService.add(num1.valueAsNumber, num2.valueAsNumber)">
+  Add
+</button>
+<button (click)="calculatorService.subtract(num1.valueAsNumber, num2.valueAsNumber)">
+  Subtract
+</button>
+<button (click)="calculatorService.multiply(num1.valueAsNumber, num2.valueAsNumber)">
+  Multiply
+</button>
+<button (click)="calculatorService.divide(num1.valueAsNumber, num2.valueAsNumber)">
+  Divide
+</button>
+
+<p>Result: {{ calculatorService.result }}</p>
