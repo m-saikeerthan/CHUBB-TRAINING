@@ -1,0 +1,25 @@
+<h2>Day of the Week</h2>
+
+<div class="button-group">
+  @for (num of dayNumbers; track num) {
+    <button (click)="setDay(num)" [class.active]="day === num">
+      {{ num }}
+    </button>
+  }
+</div>
+
+<p>
+  Selected Day: 
+  <strong>
+    @switch (day) {
+      @case (1) { Monday }
+      @case (2) { Tuesday }
+      @case (3) { Wednesday }
+      @case (4) { Thursday }
+      @case (5) { Friday }
+      @case (6) { Saturday }
+      @case (7) { Sunday }
+      @default { Invalid Day }
+    }
+  </strong>
+</p>

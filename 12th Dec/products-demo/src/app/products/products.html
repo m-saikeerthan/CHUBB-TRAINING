@@ -1,0 +1,37 @@
+<p>products List</p>
+
+@for (prod of products; track prod.id){
+    <p>{{prod.id}} - {{prod.name}}
+    <a [routerLink]="['/products',prod.id]">
+        View Details
+    </a>
+    </p>
+}
+<h2>Product Catalog</h2>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Product ID</th>
+        <th>Product Name</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+
+    @for (product of products; track product.id) {
+
+        <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+
+
+            <td>
+                <a [routerLink]="['/products', product.id]">
+                    View Details
+                </a>
+            </td>
+        </tr>
+
+    }
+
+</table>

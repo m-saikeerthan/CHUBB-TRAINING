@@ -1,0 +1,64 @@
+<div class="search-layout">
+  <!-- Amazon-style Filter Sidebar -->
+  <aside class="sidebar">
+    <h3>Department</h3>
+    <ul>
+      @for (cat of categories; track cat) {
+        <li
+          [class.selected]="selectedCategory() === cat"
+          (click)="selectedCategory.set(cat)"
+        >
+          {{ cat }}
+        </li>
+      }
+    </ul>
+
+    <h3>Max Price: {{ maxPrice() | currency:'INR':'symbol':'1.0-0' }}</h3>
+    <input
+      type="range"
+      min="5000"
+      max="150000"
+      step="5000"
+      [value]="maxPrice()"
+      (input)="maxPrice.set(+$any($event.target).value)"
+    />
+
+    <button class="reset-btn" (click)="clearFilters()">Reset All Filters</button>
+  </aside>
+
+  <!-- Search Results Grid -->
+  <section class="results-area">
+    <div class="results-bar">
+      <span>
+        Showing <strong>{{ filteredProducts().length }}</strong> results
+        @if (productService.searchQuery()) {
+          for <strong>"{{ productService.searchQuery() }}"</strong>
+        }
+      </span>
+    </div>
+
+    <div class="product-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <div class="product-card">
+          <img [src]="product.image" [alt]="product.name" />
+          <div class="product-info">
+            <span class="cat-label">{{ product.category }}</span>
+            <h4>{{ product.name }}</h4>
+            <div class="rating">⭐ {{ product.rating }} ({{ product.reviews }} reviews)</div>
+            <div class="pricing">
+              <span class="current-price">{{ product.price | currency:'INR':'symbol':'1.0-0' }}</span>
+              <span class="old-price">M.R.P: {{ product.originalPrice | currency:'INR':'symbol':'1.0-0' }}</span>
+            </div>
+            <p class="delivery">FREE Delivery by <strong>Tomorrow</strong></p>
+            <button class="add-btn" (click)="addToCart(product)">Add to Cart</button>
+          </div>
+        </div>
+      } @empty {
+        <div class="no-results">
+          <h3>No matching products found.</h3>
+          <button (click)="clearFilters()">View All Products</button>
+        </div>
+      }
+    </div>
+  </section>
+</div>

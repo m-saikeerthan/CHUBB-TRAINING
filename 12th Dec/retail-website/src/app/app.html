@@ -1,0 +1,35 @@
+<header class="navbar">
+  <div class="nav-brand" routerLink="/home">
+    <span class="brand-logo">ShopSphere</span>
+    <span class="brand-tag">.in</span>
+  </div>
+
+  <nav class="nav-links">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/about-us" routerLinkActive="active">About Us</a>
+    <a routerLink="/contact-us" routerLinkActive="active">Contact Us</a>
+  </nav>
+
+  <form class="search-box" (ngSubmit)="onSearch()">
+    <input
+      type="text"
+      name="search"
+      [(ngModel)]="searchInput"
+      placeholder="Search for products, brands and more..."
+    />
+    <button type="submit">🔍</button>
+  </form>
+
+  <a routerLink="/cart" routerLinkActive="active" class="cart-btn">
+    🛒 Cart <span class="badge">{{ productService.cartCount() }}</span>
+  </a>
+</header>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <p>© 2026 ShopSphere Retail Pvt. Ltd. | All Rights Reserved</p>
+</footer>

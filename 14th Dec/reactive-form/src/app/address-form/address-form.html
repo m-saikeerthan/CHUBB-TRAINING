@@ -1,0 +1,46 @@
+<div class="card">
+  <div class="header">Customer Address Management</div>
+
+  <form [formGroup]="AddressForm" (ngSubmit)="submitForm()" class="body">
+    <div class="field">
+      <label>Customer Name</label>
+      <input type="text" formControlName="name" placeholder="Enter name" />
+    </div>
+
+    <div class="field">
+      <label>Mobile Number</label>
+      <input type="text" formControlName="phone" placeholder="Enter mobile number" />
+    </div>
+
+    <hr />
+
+    <h3>Customer Addresses</h3>
+
+    <div formArrayName="addresses">
+      @for (addr of addresses.controls; track addr) {
+        <div class="address-box">
+          <div class="box-top">
+            <span>Address {{ $index + 1 }}</span>
+            <button type="button" class="btn-danger" (click)="removeAddress($index)">
+              🗑 Remove
+            </button>
+          </div>
+          <textarea rows="2" [formControlName]="$index" placeholder="Enter address"></textarea>
+        </div>
+      } @empty {
+        <p class="empty">No addresses added.</p>
+      }
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-outline" (click)="addAddress()" [disabled]="AddressForm.controls.addresses.length >= 5">
+        + Add Address
+      </button>
+      <button type="button" class="btn-danger" (click)="clearAll()" [disabled]="addresses.length === 0">
+        Clear All
+      </button>
+    </div>
+
+    <p class="count">Total Addresses: {{ addresses.length }} / 5</p>
+  </form>
+</div>

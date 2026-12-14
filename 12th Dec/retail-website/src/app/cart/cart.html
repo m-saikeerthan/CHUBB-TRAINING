@@ -1,0 +1,62 @@
+<div class="cart-container">
+  @if (orderPlaced()) {
+    <div class="order-success">
+      <div class="check-icon">🎉</div>
+      <h1>ORDER PLACED SUCCESSFULLY</h1>
+      <p>Order ID: <strong>{{ orderId }}</strong> | Paid via <strong>{{ paymentMethod }}</strong></p>
+      <p>Thank you for shopping with ShopSphere! Your items will be delivered shortly.</p>
+      <a routerLink="/products" class="continue-btn">Continue Shopping</a>
+    </div>
+  } @else if (productService.cart().length === 0) {
+    <div class="empty-cart">
+      <h2>Your Shopping Cart is Empty</h2>
+      <p>Browse our catalog and add items to your cart.</p>
+      <a routerLink="/products" class="continue-btn">Explore Products</a>
+    </div>
+  } @else {
+    <div class="cart-grid">
+      <!-- Cart Items -->
+      <div class="cart-items">
+        <h2>Shopping Cart</h2>
+        @for (item of productService.cart(); track item.product.id) {
+          <div class="cart-row">
+            <img [src]="item.product.image" [alt]="item.product.name" />
+            <div class="item-details">
+              <h4>{{ item.product.name }}</h4>
+              <p class="item-price">{{ item.product.price | currency:'INR':'symbol':'1.0-0' }}</p>
+              <div class="qty-controls">
+                <button (click)="productService.updateQuantity(item.product.id, -1)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="productService.updateQuantity(item.product.id, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Checkout & Mock Payment Box -->
+      <div class="checkout-box">
+        <h3>Order Summary</h3>
+        <p>Total Items: <strong>{{ productService.cartCount() }}</strong></p>
+        <p class="total-amount">
+          Subtotal: <strong>{{ productService.cartTotal() | currency:'INR':'symbol':'1.0-0' }}</strong>
+        </p>
+
+        @if (!showPayment()) {
+          <button class="primary-btn" (click)="proceedToPayment()">Proceed to Buy</button>
+        } @else {
+          <div class="payment-panel">
+            <h4>Select Mock Payment Method</h4>
+            <label><input type="radio" name="pay" value="UPI" [(ngModel)]="paymentMethod" /> UPI / QR</label>
+            <label><input type="radio" name="pay" value="Credit/Debit Card" [(ngModel)]="paymentMethod" /> Credit / Debit Card</label>
+            <label><input type="radio" name="pay" value="Cash on Delivery" [(ngModel)]="paymentMethod" /> Cash on Delivery</label>
+
+            <button class="pay-btn" (click)="completeMockPayment()">
+              Pay {{ productService.cartTotal() | currency:'INR':'symbol':'1.0-0' }} & Place Order
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

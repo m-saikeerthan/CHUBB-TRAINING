@@ -1,0 +1,45 @@
+<!-- Hero Banner (Amazon / Flipkart Style) -->
+<section class="hero-banner">
+  <div class="hero-content">
+    <span class="promo-pill">MEGA FESTIVAL SALE LIVE</span>
+    <h1>Upgrade Your Lifestyle & Tech</h1>
+    <p>Flat 30% Instant Discount on Top Electronics, Fashion & Home Essentials.</p>
+    <a routerLink="/products" class="cta-btn">Shop All Deals →</a>
+  </div>
+</section>
+
+<!-- Category Cards overlapping hero -->
+<section class="container category-grid">
+  @for (cat of categories; track cat.name) {
+    <div class="category-card" (click)="filterByCategory(cat.name)">
+      <h3>{{ cat.name }}</h3>
+      <img [src]="cat.img" [alt]="cat.name" />
+      <span class="offer-text">{{ cat.offer }}</span>
+    </div>
+  }
+</section>
+
+<!-- Today's Best Deals Strip -->
+<section class="container deals-section">
+  <div class="section-header">
+    <h2>Today's Top Deals</h2>
+    <a routerLink="/products">See all deals</a>
+  </div>
+
+  <div class="deals-grid">
+    @for (item of productService.products().slice(0, 4); track item.id) {
+      <div class="deal-card">
+        @if (item.badge) {
+          <span class="deal-badge">{{ item.badge }}</span>
+        }
+        <img [src]="item.image" [alt]="item.name" />
+        <h4>{{ item.name }}</h4>
+        <div class="price-row">
+          <span class="price">{{ item.price | currency:'INR':'symbol':'1.0-0' }}</span>
+          <span class="mrp">{{ item.originalPrice | currency:'INR':'symbol':'1.0-0' }}</span>
+        </div>
+        <button (click)="addToCart(item)">Add to Cart</button>
+      </div>
+    }
+  </div>
+</section>

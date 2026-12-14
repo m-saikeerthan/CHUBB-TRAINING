@@ -1,0 +1,75 @@
+<div class="container">
+  <div class="header">
+    <h2>Employee Work Experience</h2>
+  </div>
+
+  <form [formGroup]="experienceForm" (ngSubmit)="submitForm()" class="form-body">
+    <div class="form-group">
+      <label>Employee Name</label>
+      <input type="text" formControlName="employeeName">
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email">
+    </div>
+
+    <div formArrayName="experience">
+      @for (expe of experiences.controls; track expe) {
+        <div class="experience-card" [formGroupName]="$index">
+          <div class="card-header">
+            <span class="card-title">Experience {{ $index + 1 }}</span>
+            <button type="button" class="remove-btn" (click)="removeExperience($index)">
+              Remove
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label>Company Name</label>
+            <input type="text" formControlName="companyName">
+          </div>
+
+          <div class="form-group">
+            <label>Designation</label>
+            <input type="text" formControlName="designation">
+          </div>
+
+          <div class="row">
+            <div class="form-group half">
+              <label>Years of Experience</label>
+              <input type="number" formControlName="years">
+            </div>
+
+            <div class="form-group half">
+              <label>Previous Salary</label>
+              <input type="number" formControlName="salary">
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <p class="empty-text">No Experience added.</p>
+      }
+    </div>
+
+    <button type="button" class="add-btn" (click)="addExperience()">
+      + Add Experience
+    </button>
+
+    <div class="summary">
+      <div class="summary-row">
+        <span>Total Companies</span>
+        <strong>{{ experiences.length }}</strong>
+      </div>
+      <div class="summary-row">
+        <span>Total Experience</span>
+        <strong>{{ totalExperience }} Years</strong>
+      </div>
+    </div>
+
+    <button type="submit"
+            class="submit-btn"
+            [disabled]="experienceForm.invalid || experiences.length === 0">
+      Submit
+    </button>
+  </form>
+</div>

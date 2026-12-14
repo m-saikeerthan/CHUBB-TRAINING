@@ -1,0 +1,115 @@
+<div class="contact-wrapper">
+  <!-- Organization Contact Details -->
+  <div class="contact-info">
+    <h2>Contact Information</h2>
+    <p>Have questions about an order, product, or partnership? Reach out to our support team.</p>
+
+    <div class="info-item">
+      <strong>📍 Corporate Headquarters:</strong>
+      <p>Plot 42, HITEC City, Madhapur, Hyderabad, Telangana 500081</p>
+    </div>
+
+    <div class="info-item">
+      <strong>📞 Customer Care:</strong>
+      <p>+91 1800-419-2026 (Mon–Sat, 9 AM – 8 PM IST)</p>
+    </div>
+
+    <div class="info-item">
+      <strong>✉️ Email Support:</strong>
+      <p>support&#64;shopsphere.in</p>
+    </div>
+  </div>
+
+  <!-- Template-Driven Form -->
+  <div class="contact-form-card">
+    <h2>Send Us a Message</h2>
+
+    <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)">
+      <div class="form-group">
+        <label for="fullName">Full Name *</label>
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          [(ngModel)]="contactData.fullName"
+          required
+          minlength="3"
+          #fullName="ngModel"
+          placeholder="Enter your full name"
+        />
+        @if (fullName.invalid && fullName.touched) {
+          <small class="error">Name is required (minimum 3 characters).</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="contactData.email"
+          required
+          email
+          #email="ngModel"
+          placeholder="you@example.com"
+        />
+        @if (email.invalid && email.touched) {
+          <small class="error">Please enter a valid email address.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          [(ngModel)]="contactData.phone"
+          required
+          pattern="^[0-9]{10}$"
+          #phone="ngModel"
+          placeholder="10-digit mobile number"
+        />
+        @if (phone.invalid && phone.touched) {
+          <small class="error">Enter a valid 10-digit phone number.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Topic</label>
+        <select id="subject" name="subject" [(ngModel)]="contactData.subject">
+          <option value="Order Inquiry">Order Inquiry</option>
+          <option value="Returns & Refunds">Returns & Refunds</option>
+          <option value="Product Feedback">Product Feedback</option>
+          <option value="Business Partnership">Business Partnership</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          [(ngModel)]="contactData.message"
+          required
+          #message="ngModel"
+          placeholder="Write your query here..."
+        ></textarea>
+        @if (message.invalid && message.touched) {
+          <small class="error">Message cannot be empty.</small>
+        }
+      </div>
+
+      <button type="submit" [disabled]="contactForm.invalid">Submit Details</button>
+    </form>
+
+    @if (submittedData) {
+      <div class="success-banner">
+        <strong>✅ Thank you, {{ submittedData.fullName }}!</strong>
+        <p>Your inquiry regarding <em>{{ submittedData.subject }}</em> has been submitted. We will reply to {{ submittedData.email }} shortly.</p>
+      </div>
+    }
+  </div>
+</div>

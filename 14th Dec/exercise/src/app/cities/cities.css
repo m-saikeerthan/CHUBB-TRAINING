@@ -1,0 +1,26 @@
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 45%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+th {
+  background-color: #f4f4f4;
+}
+
+.empty-msg {
+  text-align: center;
+  font-style: italic;
+  color: #666;
+}
