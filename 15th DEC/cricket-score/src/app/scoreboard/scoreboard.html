@@ -1,0 +1,14 @@
+<div class="scoreboard-card">
+  <h2 class="title">Live Cricket Score</h2>
+
+  <div class="score-display">{{ score$ | async }}</div>
+  <p class="subtitle">Total Runs</p>
+
+  <div class="run-buttons">
+    <button (click)="addRuns(1)">+1</button>
+    <button (click)="addRuns(4)">+4</button>
+    <button (click)="addRuns(6)">+6</button>
+  </div>
+
+  <button class="reset-btn" (click)="resetScore()">Reset Score</button>
+</div>

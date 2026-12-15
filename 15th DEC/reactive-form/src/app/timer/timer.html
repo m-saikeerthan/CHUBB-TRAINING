@@ -1,0 +1,24 @@
+<h2>RxJS Demonstration</h2>
+
+<div>
+  <label for="start-input">Start Seconds: </label>
+  <input 
+    id="start-input"
+    type="number" 
+    min="1"
+    [value]="startPoint()" 
+    (input)="updateStartPoint($event)" 
+  />
+</div>
+
+<h2>Time Left: {{ timer() }}s</h2>
+
+<button (click)="startTimer()">
+    Start Timer
+</button>
+<button (click)="stopTimer()">
+    Stop Timer
+</button>
+<button (click)="resetTimer()">
+    Reset Timer
+</button>

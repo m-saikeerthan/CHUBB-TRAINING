@@ -1,0 +1,11 @@
+<div class="subscriber-card">
+  <h3 class="subscriber-title">{{ label }}</h3>
+
+  <div class="subscriber-value">
+    {{ currentScore !== null ? currentScore : '—' }}
+  </div>
+
+  <button class="subscribe-btn" (click)="toggleSubscription()">
+    {{ isSubscribed ? 'Unsubscribe' : 'Subscribe' }}
+  </button>
+</div>
