@@ -1,0 +1,98 @@
+<div class="container">
+  <h1>Post Management</h1>
+
+  <!-- Feedback Alerts -->
+  @if (errorMessage()) {
+    <div class="alert error">{{ errorMessage() }}</div>
+  }
+  @if (successMessage()) {
+    <div class="alert success">{{ successMessage() }}</div>
+  }
+
+  <!-- Retrieve Post by ID -->
+  <section class="card">
+    <h2>Find Post by ID</h2>
+    <div class="form-row">
+      <input
+        type="number"
+        placeholder="Enter Post ID (e.g., 1 or 999)"
+        [ngModel]="searchId()"
+        (ngModelChange)="searchId.set($event)"
+      />
+      <button (click)="findPostById()">Search</button>
+    </div>
+
+    @if (selectedPost(); as post) {
+      <div class="highlight-box">
+        <h3>#{{ post.id }} - {{ post.title }}</h3>
+        <p>{{ post.body }}</p>
+      </div>
+    }
+  </section>
+
+  <!-- Create a New Post -->
+  <section class="card">
+    <h2>Create New Post</h2>
+    <div class="form-group">
+      <input
+        type="text"
+        placeholder="Post Title"
+        [ngModel]="newTitle()"
+        (ngModelChange)="newTitle.set($event)"
+      />
+      <textarea
+        rows="3"
+        placeholder="Post Body"
+        [ngModel]="newBody()"
+        (ngModelChange)="newBody.set($event)"
+      ></textarea>
+      <button (click)="addPost()">Create Post</button>
+    </div>
+  </section>
+
+  <!-- All Posts List (Read, Update, Delete) -->
+  <section class="card">
+    <div class="header-row">
+      <h2>All Posts</h2>
+      <button (click)="loadAllPosts()">Refresh List</button>
+    </div>
+
+    @if (isLoading()) {
+      <p>Loading...</p>
+    } @else {
+      <ul class="post-list">
+        @for (post of posts(); track post.id) {
+          <li class="post-item">
+            @if (editingPost()?.id === post.id) {
+              <!-- Edit Mode -->
+              <div class="form-group">
+                <input
+                  type="text"
+                  [(ngModel)]="editingPost()!.title"
+                />
+                <textarea
+                  rows="2"
+                  [(ngModel)]="editingPost()!.body"
+                ></textarea>
+                <div class="actions">
+                  <button class="btn-save" (click)="saveUpdate()">Save</button>
+                  <button class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+                </div>
+              </div>
+            } @else {
+              <!-- View Mode -->
+              <div>
+                <h3>#{{ post.id }}: {{ post.title }}</h3>
+                <p>{{ post.body }}</p>
+                <div class="actions">
+                  <button (click)="startEdit(post)">Edit</button>
+                  <button class="btn-delete" (click)="removePost(post.id)">Delete</button>
+                </div>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>
