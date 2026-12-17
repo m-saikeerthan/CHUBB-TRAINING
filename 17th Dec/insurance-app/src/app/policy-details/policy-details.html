@@ -1,0 +1,12 @@
+@if (policy) {
+  <h2>{{ policy.name }}</h2>
+  <p><strong>Type:</strong> {{ policy.type }}</p>
+  <p><strong>Premium:</strong> {{ policy.premium }}</p>
+  <p><strong>Coverage:</strong> {{ policy.coverage }}</p>
+  <p>{{ policy.description }}</p>
+} @else {
+  <h2>Policy Not Found</h2>
+  <p>No policy exists with this ID.</p>
+}
+
+<a routerLink="/policies">← Back to Policies</a>
