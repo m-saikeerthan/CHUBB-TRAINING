@@ -1,0 +1,25 @@
+<h3>Ticket Details</h3>
+
+@if (ticket) {
+  <p><strong>ID:</strong> {{ ticket.id }}</p>
+  <p><strong>Issue:</strong> {{ ticket.issue }}</p>
+  <p><strong>Department:</strong> {{ ticket.department }}</p>
+  <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+  <p><strong>Status:</strong> {{ ticket.status }}</p>
+  <p><strong>Reported By:</strong> {{ ticket.owner }}</p>
+  <p><strong>Description:</strong> {{ ticket.description }}</p>
+
+  @if (auth.isAdmin()) {
+    <p>
+      @if (ticket.status === 'Open') {
+        <button (click)="markStatus('Resolved')">Mark as Resolved</button>
+      } @else {
+        <button (click)="markStatus('Open')">Reopen Ticket</button>
+      }
+    </p>
+  }
+} @else {
+  <p>Ticket not found.</p>
+}
+
+<p><a routerLink="/dashboard/tickets">Back to Tickets</a></p>

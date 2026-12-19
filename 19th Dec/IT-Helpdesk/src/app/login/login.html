@@ -1,0 +1,24 @@
+<h2>Login</h2>
+
+<form (ngSubmit)="onLogin()">
+  <p>
+    <label>Username: <input [(ngModel)]="username" name="username" required /></label>
+  </p>
+  <p>
+    <label>Password: <input type="password" [(ngModel)]="password" name="password" required /></label>
+  </p>
+  <button type="submit">Login</button>
+</form>
+
+@if (error) {
+  <p style="color: red">{{ error }}</p>
+}
+
+<p>Public demo credentials: <code>emilys / emilyspass</code></p>
+<p><a href="https://dummyjson.com/users" target="_blank">Find normal user credentials</a></p>
+
+<hr />
+
+<p>Offline demonstration (simulated roles):</p>
+<button (click)="loginDemo('admin')">Demo Admin</button>
+<button (click)="loginDemo('user')">Demo User</button>

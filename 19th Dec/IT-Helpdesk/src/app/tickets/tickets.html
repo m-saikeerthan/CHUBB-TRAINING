@@ -1,0 +1,70 @@
+<h3>Support Tickets</h3>
+
+<p>
+  Priority:
+  <select [(ngModel)]="selectedPriority">
+    <option value="All">All</option>
+    <option value="High">High</option>
+    <option value="Medium">Medium</option>
+    <option value="Low">Low</option>
+  </select>
+</p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Issue</th>
+      <th>Department</th>
+      <th>Priority</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (t of filteredTickets; track t.id) {
+      <tr>
+        <td>{{ t.id }}</td>
+        <td>{{ t.issue }}</td>
+        <td>{{ t.department }}</td>
+        <td>{{ t.priority }}</td>
+        <td>{{ t.status }}</td>
+        <td><a [routerLink]="['/dashboard/tickets', t.id]">View Details</a></td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+@if (!auth.isAdmin()) {
+  <hr />
+  <h3>Submit a New Report</h3>
+  <form (ngSubmit)="submitTicket()">
+    <p>
+      <label>Issue: <input [(ngModel)]="newIssue" name="issue" required /></label>
+    </p>
+    <p>
+      <label>Department:
+        <select [(ngModel)]="newDepartment" name="department">
+          <option value="IT">IT</option>
+          <option value="HR">HR</option>
+          <option value="Finance">Finance</option>
+        </select>
+      </label>
+    </p>
+    <p>
+      <label>Priority:
+        <select [(ngModel)]="newPriority" name="priority">
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </label>
+    </p>
+    <p>
+      <label>Description: <br />
+        <textarea [(ngModel)]="newDescription" name="description" rows="3" cols="40"></textarea>
+      </label>
+    </p>
+    <button type="submit">Post Report</button>
+  </form>
+}
