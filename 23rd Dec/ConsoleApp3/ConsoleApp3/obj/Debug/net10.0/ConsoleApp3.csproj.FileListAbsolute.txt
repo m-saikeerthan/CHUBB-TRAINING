@@ -1,0 +1,33 @@
+D:\Projects\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.exe
+D:\Projects\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.deps.json
+D:\Projects\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.runtimeconfig.json
+D:\Projects\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.runtimeconfig.dev.json
+D:\Projects\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.dll
+D:\Projects\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.pdb
+D:\Projects\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.AssemblyInfoInputs.cache
+D:\Projects\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.AssemblyInfo.cs
+D:\Projects\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.csproj.CoreCompileInputs.cache
+D:\Projects\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.dll
+D:\Projects\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\refint\ConsoleApp3.dll
+D:\Projects\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.pdb
+D:\Projects\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.genruntimeconfig.cache
+D:\Projects\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ref\ConsoleApp3.dll
+D:\Projects\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleA.88426B56.Up2Date
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.exe
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.deps.json
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.runtimeconfig.json
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.runtimeconfig.dev.json
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.dll
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\bin\Debug\net10.0\ConsoleApp3.pdb
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.GeneratedMSBuildEditorConfig.editorconfig
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.AssemblyInfoInputs.cache
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.AssemblyInfo.cs
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.csproj.CoreCompileInputs.cache
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.sourcelink.json
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.dll
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\refint\ConsoleApp3.dll
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.pdb
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleApp3.genruntimeconfig.cache
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ref\ConsoleApp3.dll
+D:\CHUBB\CHUBB-TRAINING\23rd Dec\ConsoleApp3\ConsoleApp3\obj\Debug\net10.0\ConsoleA.88426B56.Up2Date
