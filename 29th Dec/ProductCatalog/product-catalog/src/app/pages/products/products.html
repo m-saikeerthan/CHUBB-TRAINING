@@ -1,0 +1,30 @@
+<h2>Product Catalog</h2>
+
+@if (loading()) {
+  <p>Loading products...</p>
+} @else if (errorMessage()) {
+  <p style="color: #b91c1c;">{{ errorMessage() }}</p>
+} @else {
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of products(); track p.id) {
+        <tr>
+          <td><img [src]="p.thumbnail" [alt]="p.title" width="64" height="64" style="object-fit: cover;" /></td>
+          <td><a [routerLink]="['/products', p.id]">{{ p.title }}</a></td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.price | currency }}</td>
+          <td>{{ p.stock }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

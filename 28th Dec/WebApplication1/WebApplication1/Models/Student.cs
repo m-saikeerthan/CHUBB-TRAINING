@@ -8,6 +8,6 @@
         public String Address { get; set; }
         public int PhoneNumber { get; set; }
         public int? CourseId { get; set; }
-        public Course? Course { get; set; }
+        public virtual Course? Course { get; set; }
     }
 }

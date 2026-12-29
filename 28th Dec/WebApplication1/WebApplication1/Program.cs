@@ -2,8 +2,11 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("WebApplication1Context") ?? throw new InvalidOperationException("Connection string 'WebApplication1Context' not found.");
 
-builder.Services.AddDbContext<WebApplication1Context>(options => options.UseSqlServer(connectionString));
-
+builder.Services.AddDbContext<WebApplication1Context>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("WebApplication1Context"))
+    .UseLazyLoadingProxies()
+    .LogTo(Console.WriteLine, LogLevel.Information));
 // Add services to the container.
 
 builder.Services.AddControllers();

@@ -1,0 +1,14 @@
+<a routerLink="/products">← Back to Catalog</a>
+
+@if (loading()) {
+  <p>Loading product...</p>
+} @else if (errorMessage()) {
+  <p style="color: #b91c1c;">{{ errorMessage() }}</p>
+} @else if (product(); as item) {
+  <h2>{{ item.title }}</h2>
+  <img [src]="item.thumbnail" [alt]="item.title" width="220" />
+  <p><strong>Category:</strong> {{ item.category }}</p>
+  <p><strong>Price:</strong> {{ item.price | currency }}</p>
+  <p><strong>Stock:</strong> {{ item.stock }}</p>
+  <p><strong>Description:</strong> {{ item.description }}</p>
+}

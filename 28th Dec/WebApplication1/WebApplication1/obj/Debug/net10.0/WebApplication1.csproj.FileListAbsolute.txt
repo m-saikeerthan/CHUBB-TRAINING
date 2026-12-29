@@ -178,3 +178,5 @@ D:\CHUBB\CHUBB-TRAINING\28th Dec\WebApplication1\WebApplication1\bin\Debug\net10
 D:\CHUBB\CHUBB-TRAINING\28th Dec\WebApplication1\WebApplication1\bin\Debug\net10.0\runtimes\win-arm64\native\msalruntime_arm64.dll
 D:\CHUBB\CHUBB-TRAINING\28th Dec\WebApplication1\WebApplication1\bin\Debug\net10.0\runtimes\win-x64\native\msalruntime.dll
 D:\CHUBB\CHUBB-TRAINING\28th Dec\WebApplication1\WebApplication1\bin\Debug\net10.0\runtimes\win-x86\native\msalruntime_x86.dll
+D:\CHUBB\CHUBB-TRAINING\28th Dec\WebApplication1\WebApplication1\bin\Debug\net10.0\Castle.Core.dll
+D:\CHUBB\CHUBB-TRAINING\28th Dec\WebApplication1\WebApplication1\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Proxies.dll
